@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ماشین‌حساب اختلال در زنجیره تأمین</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#7a1230">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="تاب‌آوری">
+</head>
+<body>
+<header class="hero">
+  <h1>ماشین‌حساب اختلال در زنجیره تأمین</h1>
+  <p>مدل دوسطحی مهاجم–مدافع برای ارزیابی تاب‌آوری زنجیره‌ی تأمین شیر خشک نوزاد. هر عددی را تغییر بدهید و «محاسبه» را بزنید؛ همه‌ی محاسبه‌ها داخل مرورگر شما انجام می‌شود.</p>
+  <span class="tag">Aras &amp; Kemahlıoğlu-Ziya · EJOR 2026</span>
+</header>
+<main>
+  <div class="card">
+  <h2>کارخانه‌ها</h2>
+    <div class="sc"><table id="tf"></table></div>
+    <button onclick="addF()">+ افزودن کارخانه</button>
+    <span class="s">«واردات» یعنی مکان ندارد (فاصله‌اش برابر بیشترین فاصله می‌شود، مثل O1 در مقاله).</span></div>
+
+  <div class="card">
+  <h2>بازارها</h2>
+    <div class="sc"><table id="tm"></table></div>
+    <button onclick="addM()">+ افزودن بازار</button></div>
+
+  <div class="card">
+  <h2>سهم بازار شرکت‌ها قبل از اختلال (مجموع باید ۱ باشد)</h2>
+  <div id="sh" class="g"></div> <!-- لازم است: حذف نکنید -->
+</div>
+  <div class="card">
+  <h2>پارامترها</h2>
+  <div class="g" id="pp"></div> <!-- لازم است: حذف نکنید -->
+</div>
+
+  <div class="row">
+    <button class="p" onclick="calc()">محاسبه</button>
+    <button onclick="load(PAPER)">برگرداندن داده‌های مقاله</button>
+  </div>
+  <div id="out"></div> <!-- لازم است: حذف نکنید -->
+
+  <div class="card">
+  <h2>تحلیل‌های مقاله (بخش ۵، صفحات ۹ تا ۱۵)</h2>
+    <p class="s">هر دکمه یکی از جدول‌های مقاله را روی داده‌ی فعلی صفحه محاسبه می‌کند و عدد مقاله را کنارش می‌گذارد. (جدول ۷ و ۸ داده‌ی خودشان را دارند.)</p>
+    <div id="anBtns" class="row"></div> <!-- لازم است -->
+    <div id="anIns"></div> <!-- لازم است -->
+  </div>
+  <div id="an"></div> <!-- لازم است: حذف نکنید -->
+</main>
+<footer>برگرفته از: Aras, N. &amp; Kemahlıoğlu-Ziya, E. (2026). Evaluating the resilience of a single-echelon supply chain using bilevel programming. European Journal of Operational Research, 333, 902–916.</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="core.js"></script>
+<script src="maps.js"></script>
+<script src="app.js"></script>
+<script src="analyses.js"></script>
+<script>anInit();</script>
+<script>
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('service-worker.js');
+</script>
+</body></html>
